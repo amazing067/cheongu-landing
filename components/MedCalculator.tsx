@@ -26,6 +26,8 @@ type Preset = {
   /** combined 전용: 급여·비급여 정률 */
   combinedCovPct?: number;
   combinedNonPct?: number;
+  /** 5세대 통원 급여: 자기부담금 = max(급여 본인부담액×건강보험 본인부담률, 20%, 최소공제) — 금융위 2026.5.6 보도자료 */
+  linkIns?: boolean;
   /** 5세대 비급여 이원화 */
   dualNon?: { 중증: { fixed: number; pct: number }; 비중증: { fixed: number; pct: number } };
   note?: string;
@@ -36,13 +38,14 @@ const presets: Record<GenKey, Preset> = {
   "5th-basic": {
     label: "5세대(현행)",
     mode: "split",
-    covPct: 0.2, // 급여 자기부담 최소 20% (실제 외래 급여는 건강보험 본인부담률 연동)
+    covPct: 0.2, // 급여 자기부담 최소 20%
+    linkIns: true, // 통원 급여는 건강보험 본인부담률과 연동(공단부담금을 넣으면 반영)
     covMin: { clinic: 10000, hospital: 10000, sh: 20000 },
     dualNon: {
       중증: { fixed: 30000, pct: 0.3 }, // 중증 비급여: max(3만, 30%)
       비중증: { fixed: 50000, pct: 0.5 }, // 비중증 비급여: max(5만, 50%)
     },
-    note: "※ 5세대 외래 급여는 건강보험 본인부담률에 연동되어 실제 자기부담이 표시보다 클 수 있습니다. 비중증 비급여는 연 1,000만원 한도이며, 도수·체외충격파·증식치료 등은 보장 제외(면책)입니다.",
+    note: "※ 5세대 통원 급여 자기부담금은 ‘급여 본인부담액 × 건강보험 본인부담률’, ‘20%’, ‘최소공제(병원·의원 1만 원, 종합병원 이상 2만 원)’ 중 가장 큰 금액입니다. 영수증의 공단부담금을 함께 넣으면 건강보험 본인부담률을 반영합니다. 비중증 비급여는 연 1,000만원 한도이며, 도수·체외충격파·증식치료 등은 보장 제외(면책)입니다.",
   },
   "4th-basic": {
     label: "4세대",
@@ -80,7 +83,8 @@ function computePayout(
   facility: Facility,
   covered: number,
   nonCov: number,
-  nonType: NonType
+  nonType: NonType,
+  gongdan = 0
 ): { result: number; lines: string[] } {
   const p = presets[gen];
   const lines: string[] = [];
@@ -109,11 +113,26 @@ function computePayout(
   // split (4·5세대): 급여 / 비급여 분리
   const covPct = p.covPct ?? 0;
   const covPctKRW = Math.floor(covered * covPct);
-  const covDed = Math.max(covMin, covPctKRW);
+  // 5세대 통원 급여: 건강보험 본인부담률 = 본인부담금 ÷ (본인부담금 + 공단부담금)
+  const useIns = !!p.linkIns && gongdan > 0 && covered > 0;
+  const insRate = useIns ? covered / (covered + gongdan) : 0;
+  const insKRW = useIns ? Math.floor(covered * insRate) : 0;
+  const covDed = Math.max(covMin, covPctKRW, insKRW);
   const covPay = Math.max(0, covered - covDed);
-  lines.push(
-    `급여 공제(${facLabel}): 정액 ${fmtKRW(covMin)} vs ${Math.round(covPct * 100)}% ${fmtKRW(covPctKRW)} → 적용 ${fmtKRW(covDed)}원`
-  );
+  if (useIns) {
+    lines.push(
+      `급여 공제(${facLabel}): 건강보험 본인부담률 ${Math.round(insRate * 1000) / 10}% ${fmtKRW(insKRW)} · ${Math.round(covPct * 100)}% ${fmtKRW(covPctKRW)} · 정액 ${fmtKRW(covMin)} 중 가장 큰 금액 → 적용 ${fmtKRW(covDed)}원`
+    );
+  } else {
+    lines.push(
+      `급여 공제(${facLabel}): 정액 ${fmtKRW(covMin)} vs ${Math.round(covPct * 100)}% ${fmtKRW(covPctKRW)} → 적용 ${fmtKRW(covDed)}원`
+    );
+    if (p.linkIns && covered > 0) {
+      lines.push(
+        "공단부담금을 넣지 않아 건강보험 본인부담률을 반영하지 못했습니다. 실제 보상은 이보다 적을 수 있습니다."
+      );
+    }
+  }
   lines.push(`급여 보상: ${fmtKRW(covPay)}원`);
 
   let nonFixed = p.nonFixed ?? 0;
@@ -142,6 +161,7 @@ export function MedCalculator() {
   const [nonType, setNonType] = useState<NonType>("중증");
   const [coveredCo, setCoveredCo] = useState("");
   const [nonCovered, setNonCovered] = useState("");
+  const [gongdan, setGongdan] = useState("");
   const [payout, setPayout] = useState("0원");
   const [explain, setExplain] = useState<string[]>([]);
 
@@ -149,7 +169,14 @@ export function MedCalculator() {
   const note = useMemo(() => presets[gen].note, [gen]);
 
   const runCalc = (covered: number, nonCov: number) => {
-    const { result, lines } = computePayout(gen, facility, covered, nonCov, nonType);
+    const { result, lines } = computePayout(
+      gen,
+      facility,
+      covered,
+      nonCov,
+      nonType,
+      presets[gen].linkIns ? toNumber(gongdan) : 0
+    );
     setPayout(fmtKRW(result) + "원");
     setExplain(lines);
   };
@@ -167,6 +194,7 @@ export function MedCalculator() {
   const reset = () => {
     setCoveredCo("");
     setNonCovered("");
+    setGongdan("");
     setGen("5th-basic");
     setFacility("clinic");
     setNonType("중증");
@@ -177,6 +205,7 @@ export function MedCalculator() {
   const example = () => {
     setCoveredCo("30,000");
     setNonCovered("70,000");
+    setGongdan("");
     runCalc(30000, 70000);
   };
 
@@ -255,6 +284,27 @@ export function MedCalculator() {
                 }}
               />
             </div>
+            {presets[gen].linkIns && (
+              <div>
+                <label className="block text-xs font-bold mb-1 text-slate-800">
+                  건강보험 공단부담금(원) · 영수증 기재, 선택
+                </label>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  className="w-full h-9 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  placeholder="예: 300,000"
+                  value={gongdan}
+                  onChange={(e) => {
+                    const v = e.target.value.replace(/[^0-9]/g, "");
+                    setGongdan(v ? KRW.format(Number(v)) : "");
+                  }}
+                />
+                <p className="mt-1 text-[11px] text-slate-500">
+                  넣으면 건강보험 본인부담률(= 급여 본인부담액 ÷ (본인부담액 + 공단부담금))을 반영합니다.
+                </p>
+              </div>
+            )}
             <div>
               <label className="block text-xs font-bold mb-1 text-slate-800">
                 환자부담총액 - 비급여(원)
@@ -325,7 +375,8 @@ export function MedCalculator() {
           )}
           <p className="mt-2 text-[11px] text-slate-500">
             ※ 통원(외래) 기준 참고용 계산입니다. 입원·특약(도수 등)·연간 한도는
-            미반영이며, 실제 지급은 약관·심사에 따라 달라질 수 있습니다.
+            미반영이며, 실제 지급은 약관·심사에 따라 달라질 수 있습니다. 전환 상담 등에서는
+            영수증과 가입 약관으로 다시 계산해 확인하세요.
           </p>
         </section>
       </div>
