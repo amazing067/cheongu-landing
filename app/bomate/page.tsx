@@ -215,7 +215,12 @@ export default function BomatePage() {
               </div>
               <label className="bm-agree">
                 <input type="checkbox" required />
-                <span>체험단 안내를 위한 개인정보 수집·이용에 동의합니다. (수집: 이름·연락처·소속 / 목적: 체험단 선정 및 안내)</span>
+                <span>
+                  체험단 안내를 위한 개인정보 수집·이용에 동의합니다. (수집: 이름·연락처·소속(선택) / 목적: 체험단 선정 및 안내 /
+                  보유: 체험단 운영이 끝난 날부터 1개월 안에 파기) 동의하지 않을 수 있으며, 동의하지 않으면 이 신청서로는 접수되지
+                  않습니다(아래 카카오톡 상담으로 문의 가능).{" "}
+                  <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a>
+                </span>
               </label>
               <button className="bm-submit" type="submit" disabled={busy}>
                 {busy ? "보내는 중" : "체험단 신청하기"}

@@ -356,7 +356,12 @@ export default function JoinPage() {
                   </div>
                   <label className="agree">
                     <input type="checkbox" required />
-                    <span>상담을 위한 개인정보 수집·이용에 동의합니다. (수집: 이름·연락처 등 / 목적: 채용 상담)</span>
+                    <span>
+                      상담을 위한 개인정보 수집·이용에 동의합니다. (수집: 이름·연락처·이메일(선택)·경력·남기실 말(선택) / 목적: 채용
+                      상담 / 보유: 상담이 끝난 날부터 3개월 안에 파기) 동의하지 않을 수 있으며, 동의하지 않으면 이 신청서로는 접수되지
+                      않습니다.{" "}
+                      <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a>
+                    </span>
                   </label>
                   <button className="submit" type="submit" disabled={busy}>
                     {busy ? "보내는 중…" : "신청 보내기"}
