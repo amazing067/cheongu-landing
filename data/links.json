@@ -149,16 +149,16 @@
       "type": "손해",
       "tags": ["NH", "pdf"],
       "links": {
-        "system": "https://www.nhfire.co.kr/fc/fd.nhfire",
-        "guide": "https://www.nhfire.co.kr/customer/guide/insuranceClaimGuide.nhfire",
+        "system": "https://ss.nhfire.co.kr/smartweb_prj/index_t.jsp",
+        "guide": "https://www.nhfire.co.kr/claims/document-guide/bill-document-notice",
         "pdf": "/assets/pdf/NH농협손해보험-보험금청구서.pdf",
         "dental": "/assets/pdf/NH농협손해보험 치과치료확인서.pdf",
-        "support": "https://www.nhfire.co.kr/index.nhfire",
+        "support": "https://www.nhfire.co.kr/",
         "cs": "1644-9000",
         "monitor": "1644-9600",
         "helpdesk": "1644-0096",
         "fax": "0505-060-7000",
-        "terms": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire"
+        "terms": "https://www.nhfire.co.kr/disclosure/product-disclosure/ins-product"
       }
     },
     {
@@ -169,12 +169,12 @@
         "system": "",
         "guide": "https://kakaopayinscorp.co.kr/customer-center/claim-info",
         "pdf": "/assets/pdf/카카오페이손해보험-보험금청구서.pdf",
-        "support": "https://kakaopayinscorp.co.kr/customer-center/claim-info",
+        "support": "https://kakaopayinscorp.co.kr/",
         "cs": "1544-0022",
         "monitor": "1544-0022",
         "helpdesk": "",
         "fax": "고객센터 전화",
-        "terms": "https://kakaopayinscorp.co.kr/disclosure/goods"
+        "terms": "https://kakaopayinscorp.co.kr/disclosure/goods?tab=goods_list"
       }
     },
     {
@@ -205,10 +205,10 @@
       "tags": ["디지털", "다이렉트"],
       "links": {
         "system": "",
-        "guide": "https://www.carrotins.com/desktop/reward/claim/guide/",
+        "guide": "https://carrot.hwgeneralins.com/desktop/reward/claim/guide/",
         "pdf": "/assets/pdf/캐롯손해보험-보험금청구서.pdf",
         "dental": "/assets/pdf/캐롯손해보험 치과치료확인서.pdf",
-        "support": "https://www.carrotins.com/",
+        "support": "https://carrot.hwgeneralins.com/",
         "cs": "1566-0300",
         "monitor": "1566-0300",
         "helpdesk": "",
@@ -242,7 +242,7 @@
         "guide": "https://www.chubb.com/kr-kr/claims/individual-insurance.html",
         "pdf": "/assets/pdf/라이나손해보험-보험금청구서.pdf",
         "dental": "/assets/pdf/라이나손해보험 치과치료확인서.pdf",
-        "support": "https://ec.aceinsurance.co.kr/jsp/acelimited/mainCert.jsp?utm_source=chubb&utm_medium=internal&utm_campaign=internal&utm_content=mob&utm_term=",
+        "support": "https://www.chubb.com/kr-kr/",
         "cs": "1566-5800",
         "monitor": "1566-5800",
         "helpdesk": "",
@@ -259,7 +259,7 @@
         "guide": "https://www.hwgeneralins.com/fplaza/compensation/receipt01.do",
         "pdf": "/assets/pdf/한화손해보험-보험금청구서.pdf",
         "dental": "/assets/pdf/한화손해보험 치과치료확인서.pdf",
-        "support": "https://m.hwgeneralins.com/",
+        "support": "https://www.hwgeneralins.com/",
         "cs": "1566-8000",
         "monitor": "1670-1882",
         "helpdesk": "02-316-0111",
@@ -282,7 +282,7 @@
         "helpdesk": "02-311-4500",
         "fax": "콜센터 발급",
         "faxPhone": {"number": "1577-4118", "label": "사고보험금 상담 전용"},
-        "terms": "https://www.samsunglife.com/individual/products/disclosure/main/PDO-PRPRC010100M"
+        "terms": "https://www.samsunglife.com/individual/products/disclosure/sales/PDO-PRPRI010110M"
       }
     },
     {
@@ -308,11 +308,11 @@
       "type": "생명",
       "tags": ["pdf", "고객센터"],
       "links": {
-        "system": "https://sso.kyobo.com:5443/3rdParty/certLoginFormPage.jsp?NONCE=IEYi%2BWEDGPC8Lx4dVfrv9mRFtqk39DlGqrZkYUtprogEY0YcgGAnby%2BdWxAHmjZNrbqzq0zcT0Gt0A3axB%2BNsg%3D%3D&UURL=https%3A%2F%2Fsso.kyobo.com%3A5443%2Fnls3%2Ffcs",
+        "system": "https://ga.kyobo.com",
         "guide": "https://www.kyobo.com/dgt/web/customer/support/need-papers/list",
         "pdf": "/assets/pdf/교보생명-보험금청구서.pdf",
         "dental": "/assets/pdf/교보생명 치과치료확인서.pdf",
-        "support": "https://www.kyobo.com/dgt/web/dti/insurance/accInq/intro",
+        "support": "https://www.kyobo.com/",
         "cs": "1588-1001",
         "monitor": "1588-1636",
         "helpdesk": "02-721-3130",
@@ -519,6 +519,7 @@
       "links": {
         "system": "https://sf.ibki.co.kr",
         "guide": "https://www.ibki.co.kr/process/HP_CSCETR_POSN_DOC_INS_LIST?bltb_cod=SC000014&sctn=in&TAB=in",
+        "terms": "https://www.ibki.co.kr/process/HP_PBANO_PDT_SP_INDV",
         "dental": "",
         "pdf": "",
         "support": "https://www.ibki.co.kr/process/HP_MAIN_FRAME",
@@ -542,7 +543,7 @@
         "monitor": "1599-4600",
         "helpdesk": "1599-4646",
         "fax": "02-3480-7801",
-        "terms": "https://www.chubblife.co.kr/front/official/sale/list.do"
+        "terms": "https://www.chubblife.co.kr/front/official/sale/listSale.do"
       }
     },
     {
@@ -676,7 +677,7 @@
       "tags": ["예별", "공제", "MG"],
       "links": {
         "system": "",
-        "guide": "https://www.yebyeol.co.kr/RW021010DM.scp?menuId=MN0501010",
+        "guide": "https://www.yebyeol.co.kr/RW031010DM.scp?menuId=MN0501020",
         "pdf": "/assets/pdf/MG손해보험(예별보험회사)-보험금청구서.pdf",
         "dental": "/assets/pdf/예별손해보험 치과치료확인서.pdf",
         "support": "https://www.yebyeol.co.kr/HO011010DM.scp",
@@ -696,7 +697,7 @@
         "guide": "https://suhyup-bank.com/ib20/mnu/PBM02120",
         "pdf": "/assets/pdf/수협-보험금청구서.pdf",
         "dental": "/assets/pdf/수협 치과치료확인서.pdf",
-        "support": "https://www.shinsure.co.kr/",
+        "support": "https://www.suhyup-bank.com/ib20/mnu/FPD00127",
         "cs": "1588-4119",
         "monitor": "",
         "helpdesk": "",
@@ -718,7 +719,7 @@
         "monitor": "",
         "helpdesk": "",
         "fax": "콜센터 발급",
-        "terms": "https://www.cu.co.kr"
+        "terms": "https://openbank.cu.co.kr/?sub=6510"
       }
     }
   ],
