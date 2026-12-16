@@ -500,7 +500,7 @@
       "type": "생명",
       "tags": ["AIA", "pdf"],
       "links": {
-        "system": "https://imap.aia.co.kr/NBSE/aiaone",
+        "system": "https://omni.aia.co.kr/imap/login",
         "guide": "https://www.aia.co.kr/ko/customer-support/customer-guide/forms/claims.html",
         "pdf": "/assets/pdf/AIA생명-보험금청구서.pdf",
         "dental": "/assets/pdf/AIA생명 치과치료확인서.pdf",
@@ -550,7 +550,7 @@
       "type": "생명",
       "tags": ["FubonHyundai", "pdf", "고객센터"],
       "links": {
-        "system": "https://wsfa.fubonhyundai.com/GA/index_etc.jsp",
+        "system": "https://ez.fubonhyundai.com/wsOnl/main.jsp",
         "guide": "https://www.fubonhyundai.com/#PMP100200000000",
         "pdf": "/assets/pdf/푸본현대생명-보험금청구서.pdf",
         "dental": "/assets/pdf/푸본현대생명 치과치료확인서.pdf",
