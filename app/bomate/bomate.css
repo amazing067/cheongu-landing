@@ -573,3 +573,21 @@
     width: 84%;
   }
 }
+
+/* 서비스 사이트로 가는 버튼 — 띠와 같은 남색·연두 */
+.bm-go {
+  display: inline-block;
+  margin-top: 18px;
+  background: #0a1a5c;
+  color: #d8ff3e;
+  font-weight: 800;
+  font-size: 15px;
+  border-radius: 10px;
+  padding: 14px 28px;
+  text-decoration: none;
+}
+.bm-go.wide {
+  display: block;
+  text-align: center;
+  margin: 0 0 10px;
+}

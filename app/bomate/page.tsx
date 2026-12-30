@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BrowserFrame, PhoneFrame } from "@/components/DeviceFrame";
+import { BOMATE_URL } from "@/components/BomateBanner";
 import "./bomate.css";
 
 /* 카카오 상담 채널과 전화는 /join 과 같은 것을 쓴다 */
@@ -66,6 +67,9 @@ export default function BomatePage() {
           <p className="bm-lead">
             보험설계사를 위한 프로그램입니다. 고객이 링크로 동의하고 인증하면 진료내역, 실손 청구 기록, 보장 내용이 설계사 화면에 정리됩니다.
           </p>
+          <a className="bm-go" href={BOMATE_URL} target="_blank" rel="noopener">
+            보메이트 바로가기
+          </a>
         </section>
 
         <section className="bm-facts" aria-label="보메이트 안내">
@@ -142,6 +146,9 @@ export default function BomatePage() {
         <section className="bm-form" id="apply">
           <h2>보메이트 문의</h2>
           <p className="bm-sub">써보고 싶거나 궁금한 점이 있으면 카카오톡이나 전화로 말씀해 주세요.</p>
+          <a className="bm-go wide" href={BOMATE_URL} target="_blank" rel="noopener">
+            보메이트 바로가기
+          </a>
           <a className="bm-kakao" href={KAKAO_CHAT} target="_blank" rel="noopener noreferrer">
             카카오톡으로 1:1 문의
           </a>
