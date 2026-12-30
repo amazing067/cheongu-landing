@@ -4,7 +4,7 @@
   "installCommand": "npm ci",
   "headers": [
     {
-      "source": "/assets/logos/(.*)",
+      "source": "/assets/logos(-s|-m)?/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL, carriersByType, carrierPath } from "@/lib/carriers";
+import { carrierLogo } from "@/lib/carrier-logo";
 import type { Carrier } from "@/types/carrier";
 import { Footer } from "@/components/Footer";
 
@@ -41,7 +42,18 @@ export const metadata: Metadata = {
   },
 };
 
-function Group({ title, items }: { title: string; items: readonly Carrier[] }) {
+// 첫 화면에 보이는 앞쪽 카드는 바로, 나머지는 스크롤할 때 불러온다.
+const EAGER_LOGOS = 6;
+
+function Group({
+  title,
+  items,
+  eager = 0,
+}: {
+  title: string;
+  items: readonly Carrier[];
+  eager?: number;
+}) {
   return (
     <section className="mb-9">
       <h2 className="mb-3 flex items-baseline gap-2 text-lg font-black text-slate-900">
@@ -49,26 +61,48 @@ function Group({ title, items }: { title: string; items: readonly Carrier[] }) {
         <span className="text-sm font-bold text-slate-400">{items.length}곳</span>
       </h2>
       <ul className="grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-3">
-        {items.map((c) => (
-          <li key={c.name}>
-            <a
-              href={carrierPath(c.name)}
-              className="block rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm font-bold text-slate-800 no-underline transition hover:border-blue-300 hover:text-blue-700"
-            >
-              {c.name}
-              {c.nameFormer && (
-                <span className="mt-0.5 block text-[11px] font-semibold text-slate-400">
-                  (구) {c.nameFormer}
+        {items.map((c, i) => {
+          const logo = carrierLogo(c, "s");
+          return (
+            <li key={c.name}>
+              <a
+                href={carrierPath(c.name)}
+                className="flex flex-col items-start gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-800 no-underline transition hover:border-blue-300 hover:text-blue-700 sm:flex-row sm:items-center sm:gap-2.5"
+              >
+                {/* 보험사 이름이 글자로 있으므로 alt 는 비운다(스크린리더가 두 번 읽지 않게).
+                    칸 크기를 고정해 로고가 늦게 떠도 카드가 흔들리지 않는다.
+                    좁은 화면(2열)에서는 이름이 길어 잘리므로 로고를 이름 위에 둔다. */}
+                <span className="flex h-[30px] w-16 shrink-0 items-center justify-start sm:justify-center">
+                  {logo && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={logo.src}
+                      width={logo.width}
+                      height={logo.height}
+                      alt=""
+                      loading={i < eager ? "eager" : "lazy"}
+                      decoding="async"
+                      className="h-auto max-h-[30px] w-auto max-w-16 object-contain"
+                    />
+                  )}
                 </span>
-              )}
-              {c.mergedInto && (
-                <span className="mt-0.5 block text-[11px] font-semibold text-slate-400">
-                  {c.mergedInto.name}에 합병
+                <span className="min-w-0 break-keep">
+                  {c.name}
+                  {c.nameFormer && (
+                    <span className="mt-0.5 block text-[11px] font-semibold text-slate-400">
+                      (구) {c.nameFormer}
+                    </span>
+                  )}
+                  {c.mergedInto && (
+                    <span className="mt-0.5 block text-[11px] font-semibold text-slate-400">
+                      {c.mergedInto.name}에 합병
+                    </span>
+                  )}
                 </span>
-              )}
-            </a>
-          </li>
-        ))}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -128,7 +162,7 @@ export default function CarrierIndexPage() {
         </p>
       </header>
 
-      <Group title="손해보험사" items={carriersByType["손해"]} />
+      <Group title="손해보험사" items={carriersByType["손해"]} eager={EAGER_LOGOS} />
       <Group title="생명보험사" items={carriersByType["생명"]} />
       <Group title="공제회사" items={carriersByType["공제회사"]} />
 

@@ -12,6 +12,7 @@ import {
 } from "@/lib/carriers";
 import type { Carrier, CarrierLinks } from "@/types/carrier";
 import { FAX_LIMITS } from "@/lib/fax-limits";
+import { carrierLogo } from "@/lib/carrier-logo";
 import { Footer } from "@/components/Footer";
 
 // 서버 컴포넌트로 두는 게 핵심이다. 홈은 검색 상자·아코디언 때문에 클라이언트 렌더인데,
@@ -501,6 +502,7 @@ export default async function CarrierPage({ params }: Props) {
   const carrier = findCarrier(decodeName(name));
   if (!carrier) notFound();
 
+  const headLogo = carrierLogo(carrier, "m");
   const L = carrier.links || {};
   const faxFirst = splitPhones(L.fax)[0]?.number;
   const hasFaxNumber = isFaxNumber(L.fax);
@@ -634,9 +636,25 @@ export default async function CarrierPage({ params }: Props) {
         <p className="mb-1 text-xs font-bold text-blue-700">
           {carrier.type === "공제회사" ? "공제회사" : `${carrier.type}보험사`}
         </p>
-        <h1 className="text-2xl font-black leading-tight tracking-tight text-slate-900 sm:text-3xl">
-          {carrier.name} 보험금 청구 안내
-        </h1>
+        <div className="flex items-center gap-3.5">
+          {headLogo && (
+            // 제목에 보험사 이름이 있으므로 alt 는 비운다. 칸 높이를 고정해 화면이 흔들리지 않게 한다.
+            <span className="flex h-11 shrink-0 items-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={headLogo.src}
+                width={headLogo.width}
+                height={headLogo.height}
+                alt=""
+                decoding="async"
+                className="h-auto max-h-11 w-auto max-w-[96px] object-contain sm:max-w-[150px]"
+              />
+            </span>
+          )}
+          <h1 className="min-w-0 text-2xl font-black leading-tight tracking-tight text-slate-900 sm:text-3xl">
+            {carrier.name} 보험금 청구 안내
+          </h1>
+        </div>
         {carrier.nameFormer && (
           <p className="mt-1 text-sm font-semibold text-slate-400">
             (구) {carrier.nameFormer}

@@ -1358,6 +1358,26 @@
 .bm-bar-btn:hover {
   background: #c6f21c;
 }
+/* 띠·카드 전체가 링크다 — 누를 수 있다는 게 보이게 살짝 떠오른다 */
+a.bm-bar-in,
+a.bm-slim {
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+a.bm-bar-in {
+  color: #fff;
+}
+a.bm-slim {
+  color: #1b2430;
+}
+a.bm-bar-in:hover,
+a.bm-slim:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(10, 26, 92, 0.18);
+}
+a.bm-bar-in:hover .bm-bar-btn {
+  background: #c6f21c;
+}
 @media (max-width: 640px) {
   .bm-bar-in {
     flex-direction: column;
